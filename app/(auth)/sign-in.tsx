@@ -1,0 +1,120 @@
+import useSocialAuth from '@/hooks/useSocialAuth';
+import { Image } from 'expo-image';
+import { Pressable, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { FontAwesome, FontAwesome6 } from '@expo/vector-icons';
+
+export default function SignInScreen() {
+  const { handleSocialAuth, loadingStrategy } = useSocialAuth();
+
+  const isGoogleClicked = loadingStrategy === 'oauth_google';
+  const isAppleClicked = loadingStrategy === 'oauth_apple';
+  const isGitHubClicked = loadingStrategy === 'oauth_github';
+
+  const isLoading = isAppleClicked || isGitHubClicked || isGoogleClicked;
+
+  return (
+    <SafeAreaView className="flex-1 bg-primary dark:bg-secondary" edges={['top']}>
+      <View className="absolute -left-16 top-12 h-56 w-56 rounded-full bg-primary/80 dark:bg-background/40" />
+
+      <View className="absolute right-[-74px] top-40 h-72 w-72 rounded-full bg-primary/70 dark:bg-background/35" />
+
+      <View className="px-6 pt-3">
+        <Text className="text-center font-mono text-5xl font-extrabold uppercase tracking-tight text-primary-foreground dark:text-foreground">
+          Grocify
+        </Text>
+
+        <Text className="mt-1 text-center text-[14px] text-primary-foreground/80 dark:text-foreground/75">
+          Planea mejor. Compra más feliz.
+        </Text>
+
+        <View className="mt-4 rounded-[30px] border border-white/20 bg-white/10 p-2">
+          <Image
+            source={require('assets/images/auth.png')}
+            style={{
+              width: '100%',
+              height: 240,
+            }}
+            contentFit="contain"
+          />
+        </View>
+      </View>
+
+      <View className="mt-5 flex-1 rounded-t-[36px] bg-card px-6 pb-12 pt-5">
+        <View className="self-center rounded-full bg-secondary px-3 py-1">
+          <Text className="text-xs font-semibold uppercase tracking-[1px] text-secondary-foreground">
+            Bienvenido de nuevo
+          </Text>
+        </View>
+
+        <Text className="mt-2 text-center text-sm leading-5 text-muted-foreground">
+          Elige un proveedor social y entra rápidamente a tu experiencia personalizada de compras.
+        </Text>
+
+        <View className="mt-5">
+          <Pressable
+            className={`mb-3 h-14 flex-row items-center rounded-2xl border border-border bg-card px-4 active:opacity-90 ${
+              isLoading ? 'opacity-70' : ''
+            }`}
+            disabled={isLoading}
+            onPress={() => handleSocialAuth('oauth_google')}>
+            <View className="h-8 w-8 items-center justify-center rounded-full bg-white">
+              <Image
+                source={require('assets/images/google.png')}
+                style={{
+                  width: 20,
+                  height: 20,
+                }}
+              />
+            </View>
+
+            <Text className="ml-3 flex-1 text-lg font-semibold text-card-foreground">
+              {isGoogleClicked ? 'Conectando Google...' : 'Continuar con Google'}
+            </Text>
+
+            <FontAwesome name="angle-right" size={18} color="#5f6e66" />
+          </Pressable>
+
+          <Pressable
+            className={`mb-3 h-14 flex-row items-center rounded-2xl border border-border bg-card px-4 active:opacity-90 ${
+              isLoading ? 'opacity-70' : ''
+            }`}
+            disabled={isLoading}
+            onPress={() => handleSocialAuth('oauth_github')}>
+            <View className="h-8 w-8 items-center justify-center rounded-full bg-white">
+              <FontAwesome name="github" size={24} color="#111" />
+            </View>
+
+            <Text className="ml-3 flex-1 text-lg font-semibold text-card-foreground">
+              {isGitHubClicked ? 'Conectando GitHub...' : 'Continuar con GitHub'}
+            </Text>
+
+            <FontAwesome name="angle-right" size={18} color="#5f6e66" />
+          </Pressable>
+
+          <Pressable
+            className={`mb-2 h-14 flex-row items-center rounded-2xl border border-foreground bg-foreground px-4 active:opacity-90 ${
+              isLoading ? 'opacity-70' : ''
+            }`}
+            disabled={isLoading}
+            onPress={() => handleSocialAuth('oauth_apple')}>
+            <View className="h-8 w-8 items-center justify-center rounded-full bg-white">
+              <FontAwesome6 name="apple" size={22} color="#111" />
+            </View>
+
+            <Text className="ml-3 flex-1 text-lg font-semibold text-background">
+              {isAppleClicked ? 'Conectando Apple...' : 'Continuar con Apple'}
+            </Text>
+
+            <FontAwesome name="angle-right" size={18} color="#5f6e66" />
+          </Pressable>
+        </View>
+
+        <Text className="mt-4 px-2 text-center text-xs leading-5 text-muted-foreground">
+          Al continuar, aceptas nuestros Términos y Política de privacidad.
+        </Text>
+      </View>
+    </SafeAreaView>
+  );
+}
